@@ -46,7 +46,10 @@ export const sendMessage = async(req,res) => {
        let imageUrl;
        if(image){
         //upload base64 image to cloudinary
-        const uploadResponse = await cloudinary.uploader.upload(image);
+        const uploadResponse = await cloudinary.uploader.upload(image, {
+            resource_type: "image",
+            folder: "chat_app_messages"
+        });
         imageUrl = uploadResponse.secure_url;
        }
 

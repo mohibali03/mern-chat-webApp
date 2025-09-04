@@ -35,6 +35,7 @@ export const useAuthStore = create((set,get) => ({
        set({isSigningUp: true});
         try{
          const res =  await axiosInstance.post("/auth/signup", data);
+         set({ authUser: res.data});
          toast.success("Account Created Successfully"); 
          get().connectSocket();
         }
@@ -85,7 +86,8 @@ export const useAuthStore = create((set,get) => ({
         }
         catch(error){
             console.log("Error in Update Profile:" , error);
-            toast.error(error.response.data.message);
+            const errorMessage = error.response?.data?.message || "Failed to update profile";
+            toast.error(errorMessage);
         }
         finally{
             set({isUpdatingProfile: false});

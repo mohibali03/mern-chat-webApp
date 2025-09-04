@@ -71,7 +71,7 @@ export const login = async (req,res) => {
       res.status(200).json({
         _id:user._id,
         fullName: user.fullName,
-        email: user,email,
+        email: user.email,
         profilePic: user.profilePic,
       })
     }
@@ -93,8 +93,6 @@ export const logout = async (req,res) => {
 };
 
 export const updateProfile = async (req,res) => {
-    
-    
     try{
      const {profilePic} = req.body;
      const userId = req.user._id
@@ -103,13 +101,20 @@ export const updateProfile = async (req,res) => {
         return res.status(400).json({message: "Profile pic is required"});
      }
 
-    const uploadResponse =  await cloudinary.uploader.upload(profilePic);
+    const uploadResponse =  await cloudinary.uploader.upload(profilePic, {
+        resource_type: "image",
+        folder: "chat_app_profiles",
+        transformation: [
+            { width: 400, height: 400, crop: "fill" }
+        ]
+    });
     const updatedUser = await User.findByIdAndUpdate(userId , {profilePic:uploadResponse.secure_url} , {new:true});
 
     res.status(200).json(updatedUser)
     }
     catch(error){
         console.log("Error in Update Profile Controller", error.message);
+        console.log("Full error:", error);
       res.status(500).json({message: "Internal Server Error"});
     }
 };

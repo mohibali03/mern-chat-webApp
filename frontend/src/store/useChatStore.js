@@ -45,7 +45,9 @@ export const useChatStore = create((set,get) => ({
             set({messages:[...messages,res.data]});
        }
        catch(error){
-           toast.error(error.response.data.message);
+           console.log("Error sending message:", error);
+           const errorMessage = error.response?.data?.message || "Failed to send message";
+           toast.error(errorMessage);
        }
     },
 
