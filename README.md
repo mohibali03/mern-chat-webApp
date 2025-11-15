@@ -1,77 +1,73 @@
-# 💬 Realtime Chat Web App
+# MERN Chat Application
 
-A **web-based realtime chat application** built with the **MERN Stack** and powered by **Socket.IO** for instant messaging.  
-Users can communicate in real-time, select themes, and enjoy a smooth, responsive UI.
+Real-time chat application built with MERN stack and deployed on Kubernetes.
 
----
+## 🛠️ Technologies
 
-Live Link - https://mern-chat-app-wka4.onrender.com/login
-
----
+**Frontend:** React 19, Vite, Tailwind CSS, DaisyUI, Zustand, Socket.io Client  
+**Backend:** Node.js, Express, MongoDB, Mongoose, Socket.io, JWT  
+**DevOps:** Docker, Kubernetes, NGINX Ingress
 
 ## 🚀 Features
-- **Real-time Messaging** — Instant two-way communication with Socket.IO.
-- **Theme Selection** — Multiple UI themes using DaisyUI for a personalized look.
-- **User State Management** — Efficient global state handling with Zustand.
-- **Responsive UI** — Mobile-friendly and optimized for all devices.
-- **Persistent Storage** — Chat messages and user data stored in MongoDB.
-- **Scalable Architecture** — Designed to handle multiple concurrent users.
 
----
+- Real-time messaging
+- User authentication
+- Image sharing (Cloudinary)
+- Responsive design
+- Theme switching
 
-## 🛠 Tech Stack
-**Frontend**
-- [React.js](https://react.dev/) — Component-based UI
-- [Zustand](https://zustand-demo.pmnd.rs/) — Lightweight state management
-- [DaisyUI](https://daisyui.com/) — Tailwind CSS component library for themes
+## 🔧 Commands
 
-**Backend**
-- [Node.js](https://nodejs.org/) — JavaScript runtime
-- [Express.js](https://expressjs.com/) — Web server framework
-- [Socket.IO](https://socket.io/) — Real-time communication
+### Local Development
 
-**Database**
-- [MongoDB](https://www.mongodb.com/) — NoSQL database for chat history and users
-
----
-
-
----
-
-## ⚡ Installation & Setup
-
-1️⃣ **Clone the repository**
 ```bash
-git clone https://github.com/yourusername/realtime-chat-app.git
-cd realtime-chat-app
+# Install dependencies
+npm run build
 
-# Install backend dependencies
-cd backend
-npm install
+# Run backend
+cd backend && npm run dev
 
-# Install frontend dependencies
-cd ../frontend
-npm install
+# Run frontend
+cd frontend && npm run dev
+```
 
-# .env
-PORT=5000
-MONGO_URI=your_mongodb_connection_string
+### Docker
 
-# Start backend
-cd backend
-npm run dev
+```bash
+# Build images
+docker build -t mern-chat-backend ./backend
+docker build -t mern-chat-frontend ./frontend
 
-# Start frontend
-cd ../frontend
-npm start
+# Run containers
+docker run -p 5001:5001 mern-chat-backend
+docker run -p 80:80 mern-chat-frontend
+```
 
-# Future Enhancements
+### Kubernetes
 
-✅ Private one-on-one chat
+```bash
+# Deploy all
+kubectl apply -f k8s/
 
-✅ File/image sharing
+# Check status
+kubectl get all -n chat-app
 
-✅ Message read receipts
+# View logs
+kubectl logs -f deployment/backend -n chat-app
 
-✅ Authentication with JWT
+# Cleanup
+kubectl delete namespace chat-app
+```
 
+## 🌐 Access
+
+- **Local:** http://localhost:3000
+- **K8s:** http://chat-mohib.com
+
+## 📁 Structure
+
+```
+├── backend/        # Node.js API
+├── frontend/       # React app
+└── k8s/           # Kubernetes manifests
+```
